@@ -1,0 +1,71 @@
+═══════════════════════════════════════════════════════════════
+   CARA JALANKAN SETUP.PHP - EXPLORE SIKKA
+═══════════════════════════════════════════════════════════════
+
+📋 LANGKAH-LANGKAH:
+
+1. ✅ PASTIKAN LARAGON BERJALAN
+   - Buka Laragon
+   - Klik tombol "Start All" (atau pastikan Apache & MySQL sudah hijau)
+   - Jika belum, klik "Start All"
+
+2. 🌐 BUKA BROWSER
+   - Buka browser (Chrome, Firefox, Edge, dll)
+   - Ketik salah satu URL berikut:
+
+   OPSI 1 (Recommended):
+   http://localhost/ExploreSikka/setup.php
+
+   OPSI 2 (Jika menggunakan virtual host):
+   http://exploresikka.test/setup.php
+
+   OPSI 3 (Jika port berbeda):
+   http://localhost:8080/ExploreSikka/setup.php
+
+3. 🚀 JALANKAN SETUP
+   - Anda akan melihat halaman setup dengan tombol "🚀 Jalankan Setup"
+   - Klik tombol tersebut
+   - Tunggu beberapa detik
+   - Akan muncul pesan sukses jika berhasil
+
+4. ✅ VERIFIKASI
+   - Pastikan semua pesan sukses muncul (hijau)
+   - Jika ada error (merah), cek konfigurasi database
+
+5. 🗑️ HAPUS SETUP.PHP (PENTING!)
+   - Setelah setup berhasil, HAPUS file setup.php
+   - Ini penting untuk keamanan!
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ TROUBLESHOOTING:
+
+❌ Error: "Connection failed"
+   → Pastikan MySQL di Laragon sudah running (hijau)
+   → Cek config/database.php jika perlu
+
+❌ Error: "Access denied"
+   → Cek username/password MySQL di config/database.php
+   → Default Laragon: user=root, password=kosong
+
+❌ Halaman tidak muncul / 404
+   → Pastikan path benar: /ExploreSikka/setup.php
+   → Cek apakah file setup.php ada di folder ExploreSikka
+   → Pastikan Apache di Laragon sudah running
+
+❌ Database sudah ada
+   → Tidak masalah, setup akan skip pembuatan database
+   → Tabel akan dibuat jika belum ada
+
+═══════════════════════════════════════════════════════════════
+
+📝 SETELAH SETUP SELESAI:
+
+✅ Database: exploresikka_db
+✅ Tabel: users, admins, trip_guides, user_itineraries, user_favorites
+✅ Akun Admin: admin@exploresikka.id / admin123
+✅ Akun User: user@test.com / user123
+
+═══════════════════════════════════════════════════════════════
+
+

@@ -1,0 +1,77 @@
+:root[data-theme="dark"] {
+    --bg: #050a13;
+    --card: #091325;
+    --panel: #0b1529;
+    --panel-muted: #111d33;
+    --panel-shadow: 0 20px 50px rgba(2, 6, 23, 0.65);
+    --text: #f1f5f9;
+    --muted: #9ca3af;
+    --brand: #4ade80;
+    --accent: #fcd34d;
+    --accent-soft: rgba(252, 211, 77, 0.2);
+    --border: rgba(148, 163, 184, 0.35);
+}
+
+:root[data-theme="dark"] body {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+:root[data-theme="dark"] nav,
+:root[data-theme="dark"] header,
+:root[data-theme="dark"] footer {
+    background-color: rgba(9, 19, 37, 0.9);
+    border-color: var(--border);
+}
+
+:root[data-theme="dark"] section,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .dashboard-card,
+:root[data-theme="dark"] .users-table,
+:root[data-theme="dark"] .page-header,
+:root[data-theme="dark"] .section,
+:root[data-theme="dark"] .welcome-section {
+    background-color: var(--card);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+    background-color: #0f1f3a;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+:root[data-theme="dark"] table {
+    color: var(--text);
+}
+
+:root[data-theme="dark"] th {
+    background-color: #0f1b33;
+    color: var(--muted);
+}
+
+:root[data-theme="dark"] tr:hover {
+    background-color: rgba(148, 163, 184, 0.1);
+}
+
+:root[data-theme="dark"] .primary-btn {
+    color: #052e16;
+}
+
+:root[data-theme="dark"] .ghost-btn,
+:root[data-theme="dark"] .primary-btn,
+:root[data-theme="dark"] .pill,
+:root[data-theme="dark"] .badge {
+    border-color: var(--border);
+}
+
+:root[data-theme="dark"] .map-embed iframe {
+    filter: grayscale(0.2) saturate(1.1) brightness(0.85);
+}
+
+
+
+

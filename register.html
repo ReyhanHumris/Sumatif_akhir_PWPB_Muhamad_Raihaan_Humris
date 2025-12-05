@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar • Explore Sikka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="theme.css">
+    <style>
+        :root {
+            --bg: #f7f7f8;
+            --card: #ffffff;
+            --brand: #1b4332;
+            --accent: #ffb703;
+            --accent-soft: rgba(255, 183, 3, 0.13);
+            --text: #0f172a;
+            --muted: #5f6b7c;
+            --border: rgba(15, 23, 42, 0.08);
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 18px;
+            --shadow-soft: 0 20px 50px rgba(15, 23, 42, 0.12);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: stretch;
+        }
+
+        .container {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        }
+
+        .visual {
+            position: relative;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 32px;
+            background: linear-gradient(135deg, rgba(27, 67, 50, 0.95), rgba(12, 30, 22, 0.95));
+            color: white;
+        }
+
+        .visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('asets/pantaikoka.jpeg') center/cover no-repeat;
+            opacity: 0.25;
+            filter: grayscale(0.2);
+            z-index: -1;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .brand img {
+            width: 52px;
+            height: 52px;
+        }
+
+        .visual h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.2;
+        }
+
+        .visual p {
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 420px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .stat-card {
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card strong {
+            font-size: 2rem;
+            display: block;
+        }
+
+        .form-panel {
+            background: var(--card);
+            color: var(--text);
+            padding: 60px 70px;
+            border-top-left-radius: var(--radius-xl);
+            border-bottom-left-radius: var(--radius-xl);
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .form-panel h2 {
+            font-size: 2.3rem;
+        }
+
+        .eyebrow {
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--brand);
+            margin-bottom: 8px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--muted);
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input {
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 16px 20px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border 0.2s;
+            background: var(--card);
+            color: var(--text);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.15);
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .primary-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 16px;
+            background: var(--brand);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: var(--shadow-soft);
+            margin-top: 10px;
+            transition: filter 0.2s;
+        }
+
+        .primary-btn:hover {
+            filter: brightness(1.05);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            background: var(--border);
+        }
+
+        .social-login {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .social-btn {
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            background: var(--card);
+            font-weight: 600;
+            color: var(--text);
+            transition: border-color 0.2s;
+        }
+
+        .social-btn:hover {
+            border-color: var(--brand);
+        }
+
+        .support {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .support a {
+            color: var(--brand);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .form-panel {
+                border-radius: 0;
+                padding: 48px 32px;
+            }
+
+            .visual {
+                padding: 40px;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <script src="theme.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <section class="visual">
+            <div class="brand">
+                <img src="asets/Logo.png" alt="Explore Sikka">
+                Explore Sikka
+            </div>
+            <div>
+                <h1>Bergabunglah dengan komunitas Explore Sikka.</h1>
+                <p>Buat akun untuk menyimpan itinerary favorit, akses maps interaktif, dan kelola permintaan trip privat sesuai desain Figma versi proto.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <strong>120+</strong>
+                    Traveler aktif
+                </div>
+                <div class="stat-card">
+                    <strong>35</strong>
+                    Itinerary tersimpan
+                </div>
+            </div>
+        </section>
+        <section class="form-panel">
+            <header>
+                <span class="eyebrow">Daftar</span>
+                <h2>Buat akun baru.</h2>
+                <p>Mulai perjalanan Explore Sikka Anda hari ini.</p>
+            </header>
+            <form id="registerForm">
+                <div id="message" style="display:none; padding:12px; border-radius:12px; margin-bottom:16px;"></div>
+                <div class="input-field">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" name="name" placeholder="Nama Anda" required>
+                </div>
+                <div class="input-field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="name@email.com" required>
+                </div>
+                <div class="input-field">
+                    <label for="password">Kata sandi</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+                <div class="input-field">
+                    <label for="confirm-password">Konfirmasi Kata sandi</label>
+                    <input type="password" id="confirm-password" name="confirm_password" placeholder="••••••••" required>
+                </div>
+                <div class="actions">
+                    <label class="remember">
+                        <input type="checkbox" required> Saya setuju dengan syarat & ketentuan
+                    </label>
+                </div>
+                <button class="primary-btn" type="submit">Daftar sekarang</button>
+            </form>
+            <div class="divider">atau daftar dengan</div>
+            <div class="social-login">
+                <button class="social-btn"><i class="fab fa-google"></i>Google</button>
+                <button class="social-btn"><i class="fab fa-facebook"></i>Facebook</button>
+            </div>
+            <p class="support">Sudah punya akun? <a href="login.html">Masuk di sini</a></p>
+        </section>
+    </div>
+    <script>
+        const registerRevealTargets = document.querySelectorAll('.visual, .form-panel, .stat-card');
+        const registerObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    registerObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        registerRevealTargets.forEach(el => {
+            el.classList.add('reveal');
+            registerObserver.observe(el);
+        });
+
+        // Handle form submission
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const messageDiv = document.getElementById('message');
+            const submitBtn = this.querySelector('button[type="submit"]');
+            
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mendaftar...';
+            messageDiv.style.display = 'none';
+            
+            try {
+                const response = await fetch('auth/register.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                messageDiv.style.display = 'block';
+                messageDiv.textContent = data.message;
+                
+                if (data.success) {
+                    messageDiv.style.background = 'rgba(43, 201, 151, 0.15)';
+                    messageDiv.style.color = '#178f66';
+                    messageDiv.style.border = '1px solid rgba(43, 201, 151, 0.3)';
+                    setTimeout(() => {
+                        window.location.href = data.redirect;
+                    }, 1500);
+                } else {
+                    messageDiv.style.background = 'rgba(239, 68, 68, 0.15)';
+                    messageDiv.style.color = '#dc2626';
+                    messageDiv.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Daftar sekarang';
+                }
+            } catch (error) {
+                messageDiv.style.display = 'block';
+                messageDiv.style.background = 'rgba(239, 68, 68, 0.15)';
+                messageDiv.style.color = '#dc2626';
+                messageDiv.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+                messageDiv.textContent = 'Terjadi kesalahan. Silakan coba lagi.';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Daftar sekarang';
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login • Explore Sikka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <style>
+        :root {
+            --bg: #f7f7f8;
+            --panel: #ffffff;
+            --panel-muted: #f2f4f7;
+            --brand: #1b4332;
+            --accent: #ffb703;
+            --border: rgba(15, 23, 42, 0.08);
+            --text: #0f172a;
+            --muted: #5f6b7c;
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --shadow: 0 25px 45px rgba(15, 23, 42, 0.12);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(247, 247, 248, 0.9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--brand);
+        }
+
+        .brand img { width: 46px; }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 50px auto;
+            background: var(--panel);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .visual {
+            padding: 60px;
+            background: linear-gradient(120deg, rgba(27, 67, 50, 0.08), rgba(255, 183, 3, 0.12));
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .visual h1 {
+            font-size: clamp(2.4rem, 4vw, 3.6rem);
+            line-height: 1.2;
+        }
+
+        .visual p { color: var(--muted); max-width: 420px; }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--panel-muted);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 18px;
+        }
+
+        .stat-card strong { font-size: 2rem; display: block; }
+
+        .form-panel {
+            padding: 60px 70px;
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+
+        .form-panel header span {
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--brand);
+        }
+
+        .form-panel h2 { font-size: 2.2rem; }
+
+        form { display: flex; flex-direction: column; gap: 18px; }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--muted);
+        }
+
+        input {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 16px 18px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.15);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .primary-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 16px;
+            background: var(--brand);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 12px 20px rgba(27, 67, 50, 0.25);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--muted);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            background: var(--border);
+        }
+
+        .social-login {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .social-btn {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .support {
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .support a { color: var(--brand); text-decoration: none; font-weight: 600; }
+
+        @media (max-width: 900px) {
+            .form-panel { padding: 40px 32px; }
+            .visual { padding: 40px; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <img src="asets/Logo.png" alt="Explore Sikka">
+                Explore Sikka
+            </a>
+            <a href="login.html" style="text-decoration:none; border:1px solid var(--border); border-radius:999px; padding:10px 20px; color:var(--text); font-weight:600;">Login Pengguna</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="visual">
+            <span style="letter-spacing:3px; text-transform:uppercase; color:var(--brand); font-size:0.85rem;">Admin Suite</span>
+            <h1>Mengelola Explore Sikka kini senada dengan laman utama.</h1>
+            <p>Panel admin menerapkan warna, tipografi, dan gaya kartu yang sama dengan halaman utama sehingga pengalaman terasa menyatu.</p>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <strong>48</strong>
+                    Destinasi aktif
+                </div>
+                <div class="stat-card">
+                    <strong>17</strong>
+                    Itinerary kurasi
+                </div>
+                <div class="stat-card">
+                    <strong>12</strong>
+                    Permintaan privat
+                </div>
+                <div class="stat-card">
+                    <strong>99%</strong>
+                    Uptime server
+                </div>
+            </div>
+        </section>
+        <section class="form-panel">
+            <header>
+                <span>Masuk Admin</span>
+                <h2>Selamat datang kembali.</h2>
+                <p style="color:var(--muted);">Gunakan kredensial admin internal untuk mengakses dashboard.</p>
+            </header>
+            <form id="adminLoginForm">
+                <div id="message" style="display:none; padding:12px; border-radius:12px; margin-bottom:16px;"></div>
+                <div>
+                    <label for="admin-email">Email Admin</label>
+                    <input id="admin-email" name="email" type="email" placeholder="admin@exploresikka.id" required>
+                </div>
+                <div>
+                    <label for="admin-password">Kata sandi</label>
+                    <input id="admin-password" name="password" type="password" placeholder="••••••••" required>
+                </div>
+                <div class="actions">
+                    <label style="display:flex; align-items:center; gap:8px; color:var(--muted);">
+                        <input type="checkbox"> Ingat saya
+                    </label>
+                    <a href="#" style="color:var(--brand); font-weight:600; text-decoration:none;">Butuh bantuan?</a>
+                </div>
+                <button class="primary-btn" type="submit">Masuk Dashboard</button>
+            </form>
+            <div class="divider">atau</div>
+            <div class="social-login">
+                <button class="social-btn"><i class="fab fa-google"></i> Google</button>
+                <button class="social-btn"><i class="fab fa-microsoft"></i> Microsoft</button>
+            </div>
+            <p class="support">Kembali ke <a href="index.html">Beranda</a></p>
+        </section>
+    </main>
+    <script>
+        const adminLoginReveals = document.querySelectorAll('.visual, .form-panel, .stat-card');
+        const adminLoginObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    adminLoginObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        adminLoginReveals.forEach(el => {
+            el.classList.add('reveal');
+            adminLoginObserver.observe(el);
+        });
+
+        // Handle admin form submission
+        document.getElementById('adminLoginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const messageDiv = document.getElementById('message');
+            const submitBtn = this.querySelector('button[type="submit"]');
+            
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Masuk...';
+            messageDiv.style.display = 'none';
+            
+            try {
+                const response = await fetch('auth/admin-login.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                messageDiv.style.display = 'block';
+                messageDiv.textContent = data.message;
+                
+                if (data.success) {
+                    messageDiv.style.background = 'rgba(43, 201, 151, 0.15)';
+                    messageDiv.style.color = '#178f66';
+                    messageDiv.style.border = '1px solid rgba(43, 201, 151, 0.3)';
+                    setTimeout(() => {
+                        window.location.href = data.redirect;
+                    }, 1500);
+                } else {
+                    messageDiv.style.background = 'rgba(239, 68, 68, 0.15)';
+                    messageDiv.style.color = '#dc2626';
+                    messageDiv.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Masuk Dashboard';
+                }
+            } catch (error) {
+                messageDiv.style.display = 'block';
+                messageDiv.style.background = 'rgba(239, 68, 68, 0.15)';
+                messageDiv.style.color = '#dc2626';
+                messageDiv.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+                messageDiv.textContent = 'Terjadi kesalahan. Silakan coba lagi.';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Masuk Dashboard';
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Sikka • Discover Flores East</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="theme.css">
+    <style>
+        :root {
+            --bg: #f7f7f8;
+            --card: #ffffff;
+            --brand: #1b4332;
+            --accent: #ffb703;
+            --accent-soft: rgba(255, 183, 3, 0.13);
+            --text: #0f172a;
+            --muted: #5f6b7c;
+            --border: rgba(15, 23, 42, 0.08);
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 18px;
+            --shadow-soft: 0 20px 50px rgba(15, 23, 42, 0.12);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            width: 100%;
+            background: rgba(247, 247, 248, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 700;
+            color: var(--brand);
+            letter-spacing: 1px;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ghost-btn,
+        .primary-btn {
+            padding: 10px 24px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .primary-btn {
+            background: var(--brand);
+            color: white;
+            border: none;
+            box-shadow: var(--shadow-soft);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 96px;
+        }
+
+        section {
+            background: var(--card);
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            border: 1px solid var(--border);
+        }
+
+        section.transparent {
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.2;
+        }
+
+        .eyebrow {
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--brand);
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 4vw, 4rem);
+            margin: 18px 0;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 520px;
+            font-size: 1.1rem;
+        }
+
+        .hero-cta {
+            margin-top: 32px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .stat-card {
+            padding: 18px;
+            border-radius: var(--radius-lg);
+            background: var(--accent-soft);
+            color: var(--brand);
+            text-align: center;
+        }
+
+        .stat-card strong {
+            font-size: 2rem;
+            display: block;
+            color: var(--text);
+        }
+
+        .hero-media {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .hero-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            color: white;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.75);
+        }
+
+        .hero-card span {
+            position: relative;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Explore Grid */
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .pill-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pill-card i {
+            font-size: 1.5rem;
+            color: var(--brand);
+        }
+
+        .pill-card p {
+            color: var(--muted);
+        }
+
+        /* Destinations */
+        .destinations {
+            background: linear-gradient(115deg, rgba(27, 67, 50, 0.95), rgba(12, 30, 22, 0.95));
+            color: white;
+            overflow: hidden;
+        }
+
+        .destinations h2 {
+            margin-bottom: 16px;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .destination-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+            min-height: 280px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .destination-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        .destination-card .content {
+            position: relative;
+            z-index: 1;
+            padding: 24px;
+            display: flex;
+            align-items: flex-end;
+            height: 100%;
+        }
+
+        .destination-card strong {
+            font-size: 1.4rem;
+        }
+
+        /* Immersive Section */
+        .immersive {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 32px;
+            align-items: center;
+        }
+
+        .immersive-media {
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            position: relative;
+            min-height: 360px;
+        }
+
+        .immersive-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .immersive-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .immersive-item {
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .immersive-item p {
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        /* Itinerary */
+        .itinerary {
+            display: grid;
+            gap: 24px;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .timeline-card {
+            border-radius: var(--radius-lg);
+            border: 1px dashed var(--border);
+            padding: 24px;
+        }
+
+        .timeline-card span {
+            font-size: 0.85rem;
+            color: var(--muted);
+            letter-spacing: 2px;
+        }
+
+        /* Insight cards */
+        .insights-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .insight-card {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 28px;
+        }
+
+        .insight-card strong {
+            font-size: 2rem;
+            display: block;
+        }
+
+        /* Map Preview */
+        .map-preview {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .map-preview iframe {
+            border: none;
+            width: 100%;
+            height: 420px;
+            filter: grayscale(0.1) saturate(1.2);
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .testimonial {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+        }
+
+        .testimonial p {
+            color: var(--muted);
+            margin: 16px 0 0;
+        }
+
+        /* CTA */
+        .cta {
+            background: var(--brand);
+            color: white;
+            text-align: center;
+        }
+
+        .cta p {
+            color: rgba(255,255,255,0.8);
+            max-width: 560px;
+            margin: 12px auto 28px;
+        }
+
+        /* Footer */
+        footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px 60px;
+            color: var(--muted);
+        }
+
+        footer .footer-inner {
+            border-top: 1px solid var(--border);
+            padding-top: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: space-between;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 18px;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        @media (max-width: 1024px) {
+            .hero,
+            .immersive {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 36px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            nav .nav-links {
+                display: none;
+            }
+
+            main {
+                padding: 40px 20px 80px;
+            }
+
+            section {
+                padding: 28px;
+            }
+
+            .hero-media,
+            .explore-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <img src="asets/Logo.png" alt="Explore Sikka">
+                Explore Sikka
+            </a>
+            <div class="nav-links">
+                <a href="#destinations">Destinasi</a>
+                <a href="#immersive">Pengalaman</a>
+                <a href="#itinerary">Itinerary</a>
+                <a href="trip-guides.php">Trip Guide</a>
+                <a href="maps.php">Maps</a>
+            </div>
+            <div class="nav-actions">
+                <a class="ghost-btn" href="#stories">Stories</a>
+                <a class="ghost-btn" href="guide-login.html" style="font-size: 0.9rem;">Guide Login</a>
+                <a class="primary-btn" href="login.html">Masuk</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div>
+                <span class="eyebrow">Sikka . Maumere</span>
+                <h1>Destinasi tropis dengan kultur yang masih hidup setiap hari.</h1>
+                <p>Temukan pantai tersembunyi, kampung adat, hingga pengalaman liveaboard di Kabupaten Sikka. Situs ini menerjemahkan desain Explore Sikka dari Figma menjadi website yang interaktif.</p>
+                <div class="hero-cta">
+                    <a class="primary-btn" href="#destinations">Mulai Jelajah</a>
+                    <a class="ghost-btn" href="#map">Lihat Peta</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <strong>32+</strong>
+                        Spot diving & snorkeling
+                    </div>
+                    <div class="stat-card">
+                        <strong>14</strong>
+                        Desa wisata kurasi
+                    </div>
+                </div>
+            </div>
+            <div class="hero-media">
+                <article class="hero-card">
+                    <img src="asets/pantaikoka.jpeg" alt="Pantai Koka">
+                    <span>Pantai Koka</span>
+                </article>
+                <article class="hero-card">
+                    <img src="asets/Maumere, nusa tenggara timur.jpeg" alt="Maumere">
+                    <span>Sunrise Maumere</span>
+                </article>
+                <article class="hero-card">
+                    <img src="asets/desa duri.jpeg" alt="Desa Doka">
+                    <span>Desa Doka</span>
+                </article>
+                <article class="hero-card">
+                    <img src="asets/pangabatang.jpg" alt="Pulau Pangabatang">
+                    <span>Pulau Pangabatang</span>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <span class="eyebrow">Kurasi</span>
+            <h2>Sudut wajib Explore Sikka</h2>
+            <p>Rangkaian highlight dari desain asli: kombinasi alam, budaya, dan pengalaman minat khusus.</p>
+            <div class="explore-grid">
+                <article class="pill-card">
+                    <i class="fa-solid fa-water"></i>
+                    <strong>Garut Laut Flores</strong>
+                    <p>Panorama laut ganda (double beach) serta air sebening kristal.</p>
+                </article>
+                <article class="pill-card">
+                    <i class="fa-solid fa-mountain-sun"></i>
+                    <strong>Trekking & sunrise</strong>
+                    <p>Jalur ringan hingga berat di bukit watuneso dan Blidit.</p>
+                </article>
+                <article class="pill-card">
+                    <i class="fa-solid fa-fire"></i>
+                    <strong>Budaya hidup</strong>
+                    <p>Upacara Bewa, tenun ikat, hingga ritual di rumah adat Sikka.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="destinations" id="destinations">
+            <span class="eyebrow">Popular Tours</span>
+            <h2>Destinasi unggulan dalam satu grid responsif.</h2>
+            <p>Gaya grid persegi panjang besar mengikuti layout Figma Explore Sikka.</p>
+            <div class="destinations-grid">
+                <article class="destination-card">
+                    <img src="asets/pantaikoka.jpeg" alt="Pantai Koka">
+                    <div class="content">
+                        <div>
+                            <strong>Pantai Koka</strong>
+                            <p>Pasir putih, air tosca, perfect day trip.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="destination-card">
+                    <img src="asets/download (2).jpeg" alt="Bukit Tanjung">
+                    <div class="content">
+                        <div>
+                            <strong>Bukit Tanjung</strong>
+                            <p>Golden hour 360° view.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="destination-card">
+                    <img src="asets/pangabatang.jpg" alt="Pulau Pangabatang">
+                    <div class="content">
+                        <div>
+                            <strong>Pulau Pangabatang</strong>
+                            <p>Snorkeling spot favorit dengan pasir timbul.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="destination-card">
+                    <img src="asets/view.jpg" alt="Hotel Capa">
+                    <div class="content">
+                        <div>
+                            <strong>Capa Hotel View</strong>
+                            <p>Staycation dengan horizon laut Flores.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="immersive" id="immersive">
+            <div>
+                <span class="eyebrow">Immersive</span>
+                <h2>Pengalaman yang ditarik langsung dari prototype.</h2>
+                <p>Struktur dua kolom dengan visual besar di kiri dan daftar aktivitas di kanan mengikuti karakter visual figma.</p>
+                <div class="immersive-list">
+                    <article class="immersive-item">
+                        <strong>Slow travel Maumere</strong>
+                        <p>Jelajah pasar ikan Waioti, belajar kuliner khas, dan nikmati kopi di pesisir.</p>
+                    </article>
+                    <article class="immersive-item">
+                        <strong>Eksplor desa adat</strong>
+                        <p>Desa Doka & Wuring menghadirkan rumah panggung, musik lokal, serta tenun tangan.</p>
+                    </article>
+                    <article class="immersive-item">
+                        <strong>Liveaboard harian</strong>
+                        <p>Trip singkat menuju pulau Pangabatang dan Kambing, cocok untuk fotografi bawah laut.</p>
+                    </article>
+                </div>
+            </div>
+            <div class="immersive-media">
+                <img src="asets/Flores Island, Indonesia.jpeg" alt="Immersive Experience">
+            </div>
+        </section>
+
+        <section class="itinerary" id="itinerary">
+            <div>
+                <span class="eyebrow">Suggested Flow</span>
+                <h2>Itinerary 3 hari Explore Sikka</h2>
+            </div>
+            <div class="timeline">
+                <article class="timeline-card">
+                    <span>DAY 1</span>
+                    <h3>Maumere city walk</h3>
+                    <p>Check-in, jelajah kuliner, sunset di Pelabuhan Lorens Say.</p>
+                </article>
+                <article class="timeline-card">
+                    <span>DAY 2</span>
+                    <h3>Island hopping</h3>
+                    <p>Pangabatang – Koka – Watublapi untuk workshop tenun.</p>
+                </article>
+                <article class="timeline-card">
+                    <span>DAY 3</span>
+                    <h3>Cultural immersion</h3>
+                    <p>Desa adat Sikka, pasar lokal, flight sore kembali.</p>
+                </article>
+            </div>
+            <div class="insights-grid" id="stories">
+                <article class="insight-card">
+                    <strong>18°C - 30°C</strong>
+                    <p>Cuaca ideal sepanjang tahun, musim kemarau paling direkomendasikan.</p>
+                </article>
+                <article class="insight-card">
+                    <strong>45 min</strong>
+                    <p>Perjalanan dari bandara Frans Seda ke pusat kota.</p>
+                </article>
+                <article class="insight-card">
+                    <strong>4x</strong>
+                    <p>Rute penerbangan harian Kupang – Maumere.</p>
+                </article>
+                <article class="insight-card">
+                    <strong>7+</strong>
+                    <p>Hotel boutique dengan view laut tersedia di kota.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="map-preview" id="map">
+            <iframe title="Explore Sikka Map" loading="lazy" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126792.42914833645!2d122.1373421546738!3d-8.612687137405077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2da50cf7b2dca3b9%3A0x98644e758c77648d!2sMaumere%2C%20Sikka%20Regency%2C%20East%20Nusa%20Tenggara!5e0!3m2!1sen!2sid!4v1700000000000"></iframe>
+        </section>
+
+        <section>
+            <span class="eyebrow">Testimonials</span>
+            <h2>Apa kata pejalan?</h2>
+            <div class="testimonials-grid">
+                <article class="testimonial">
+                    <strong>Nia • Jakarta</strong>
+                    <p>“Desain web ini bikin itinerary jelas, tinggal copy ke trip planner. Layout-nya sama kaya figma versi dev.”</p>
+                </article>
+                <article class="testimonial">
+                    <strong>Andre • Kupang</strong>
+                    <p>“Grid destinasi & map embed membantu banget jelasin buat tamu yang baru pertama ke Maumere.”</p>
+                </article>
+                <article class="testimonial">
+                    <strong>Marina • Bandung</strong>
+                    <p>“Moodboard hero & highlight cards ngikutin prototype Explore Sikka, rasanya premium.”</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cta">
+            <span class="eyebrow">Ready to dive in?</span>
+            <h2>Wujudkan perjalanan Explore Sikka berikutnya.</h2>
+            <p>Hubungi kurator lokal atau mulai rencanakan sendiri melalui fitur maps & itinerary yang sudah disiapkan.</p>
+            <a class="primary-btn" href="maps.html">Buka Explore Maps</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <span>© 2025 Explore Sikka. Prototype to website conversion.</span>
+            <div class="footer-links">
+                <a href="index.html">Beranda</a>
+                <a href="maps.html">Maps</a>
+                <a href="#">Kebijakan</a>
+            </div>
+        </div>
+    </footer>
+    <script src="theme.js" defer></script>
+    <script>
+        const revealTargets = document.querySelectorAll('section, .stat-card, .hero-media article, .pill-card, .destination-card, .immersive-item, .timeline-card, .insight-card, .testimonial, .cta');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        revealTargets.forEach(el => {
+            el.classList.add('reveal');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
